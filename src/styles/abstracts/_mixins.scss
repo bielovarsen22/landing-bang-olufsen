@@ -1,19 +1,21 @@
 @use 'sass:map';
-@use './tokens' as *;
+@use 'variables' as *;
 
-@mixin mq($bp) {
-  @media (min-width: map.get($breakpoints, $bp)) {
-    @content;
+@mixin mq($breakpoint) {
+  $value: map.get($breakpoints, $breakpoint);
+
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @error 'Unknown breakpoint: #{$breakpoint}';
   }
 }
 
-@mixin flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@mixin focus-ring($offset: 3px) {
-  outline: var(--focus-width) solid var(--color-teal);
-  outline-offset: $offset;
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: $offset;
+  }
 }

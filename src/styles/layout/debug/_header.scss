@@ -1,0 +1,31 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.l-header {
+  position: relative;
+  z-index: 20;
+  padding-top: 24px;
+  padding-bottom: 24px;
+
+  @include mq('tablet') {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @include mq('tablet') {
+      gap: 32px;
+    }
+  }
+}

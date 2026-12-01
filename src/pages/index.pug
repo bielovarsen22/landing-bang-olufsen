@@ -1,37 +1,181 @@
-extends ../layouts/main.pug
+-
+  const recommendedProducts = [
+    {
+      title: 'BEOSOUND A5',
+      desc: 'Huge sound anywhere – in the home or outdoors. Beosound A5 is a Wi-Fi and Bluetooth speaker with long-lasting battery and wireless charging built in.',
+      price: '$ 1299.00',
+      img: '/images/beosound-a5.jpg',
+      alt: 'Портативна колонка Bang & Olufsen Beosound A5',
+    },
+    {
+      title: 'BEOPLAY HX',
+      desc: 'Wireless noise-cancelling headphones. Listen in comfort whether you’re on a call, working from home or taking a moment for yourself.',
+      price: '$ 499.00',
+      img: '/images/beoplay-hx.jpg',
+      alt: 'Бездротові навушники Bang & Olufsen Beoplay HX',
+    },
+    {
+      title: 'BEOSOUND THEATRE',
+      desc: 'Four patent-pending acoustic innovations in one sleek soundbar envelop you in sound from every angle. Made to fit any TV, and last for generations.',
+      price: '$ 3199.00',
+      img: '/images/beosound-theatre.jpg',
+      alt: 'Саундбар Bang & Olufsen Beosound Theatre',
+    },
+  ];
 
-append meta
-  meta(
-    name='description',
-    content='Keepsake is a London-based digital and branding agency: web design, posters and motion video.'
-  )
-  meta(property='og:type', content='website')
-  meta(property='og:title', content='Keepsake — Digital & Branding Agency')
-  meta(property='og:description', content='We turn ideas into beautiful things.')
-  meta(name='theme-color', content='#f95858')
+  const categories = [
+    {
+      title: 'Portable speakers',
+      layoutModifier: 'categories__group--asymmetric',
+      items: [
+        { img: '/images/cat-portable-1.jpg', alt: 'Портативна колонка Beosound Explore' },
+        { img: '/images/cat-portable-2.jpg', alt: 'Портативна колонка Beosound Level' },
+      ],
+    },
+    {
+      title: 'Earphones',
+      layoutModifier: 'categories__group--asymmetric-reverse',
+      items: [
+        { img: '/images/cat-earphones-1.jpg', alt: 'Бездротові навушники Beoplay EX у кейсі' },
+        { img: '/images/cat-earphones-2.jpg', alt: 'Навушники Beoplay EQ' },
+      ],
+    },
+    {
+      title: 'Smart Home',
+      layoutModifier: 'categories__group--asymmetric',
+      items: [
+        { img: '/images/cat-smart-1.jpg', alt: 'Акустична система Beosound Emerge' },
+        { img: '/images/cat-smart-2.jpg', alt: 'Контролер Beoremote Halo' },
+      ],
+    },
+  ];
 
-block title
-  title Keepsake — Digital & Branding Agency
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Bang &amp; Olufsen — Audio &amp; Smart Home
+    meta(name="description", content="Bang & Olufsen landing page: recommended speakers, headphones, soundbars, categories and heritage.")
+    link(rel="stylesheet", href="/src/styles/main.scss")
+  body
+    input#menu-toggle.menu__checkbox(type="checkbox")
 
-block data
-  include ../data/navigation.pug
-  include ../data/categories.pug
-  include ../data/works.pug
-  include ../data/services.pug
-  include ../data/stats.pug
-  include ../data/clients.pug
-  include ../data/journal.pug
-  include ../data/footerColumns.pug
-  include ../data/socials.pug
+    header.l-header
+      .l-container.l-header__inner
+        a.logo(href="#") BANG &amp; OLUFSEN
+        .l-header__actions
+          a.header-phone(href="tel:+123455555555", aria-label="Call +1 234 5555-55-55")
+            span.header-phone__icon(aria-hidden="true")
+              svg(width="24", height="24", viewBox="0 0 24 24", fill="none")
+                path(
+                  d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z",
+                  stroke="currentColor",
+                  stroke-width="1.8",
+                  stroke-linecap="round",
+                  stroke-linejoin="round"
+                )
+            span.header-phone__number +1 234 5555-55-55
+          label.burger-btn(for="menu-toggle", aria-label="Open menu")
+            span.burger-btn__lines(aria-hidden="true")
 
-block content
-  include ../components/sections/hero.pug
-  include ../components/sections/works.pug
-  include ../components/sections/cta.pug
-  include ../components/sections/services.pug
-  include ../components/sections/stats.pug
-  include ../components/sections/clients.pug
-  include ../components/sections/journal.pug
+    aside.menu(aria-label="Site navigation")
+      .l-container.menu__inner
+        .menu__top
+          a.logo(href="#") BANG &amp; OLUFSEN
+          label.menu__close(for="menu-toggle", aria-label="Close menu") &times;
+        nav.menu__nav
+          ul.menu__list
+            li.menu__item: a.menu__link(href="#recommended") Recommended
+            li.menu__item: a.menu__link(href="#categories") Categories
+            li.menu__item: a.menu__link(href="#story") About Us
+            li.menu__item: a.menu__link(href="#contacts") Contact Us
+        .menu__contacts
+          a.menu__phone(href="tel:+123455555555") +1 234 5555-55-55
+          a.menu__cta(href="#contacts") CALL TO ORDER
 
-prepend scripts
-  script(type='application/ld+json')!= JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Keepsake', description: 'Digital & Branding Agency', address: { '@type': 'PostalAddress', addressLocality: 'London' } })
+    main
+      section.hero
+        .hero__media
+          picture
+            source(media="(min-width: 1260px)", srcset="/images/hero-desktop.jpg")
+            img.hero__img(src="/images/hero-mobile.jpg", alt="Bang & Olufsen wireless speaker in interior", fetchpriority="high")
+        .l-container.hero__content
+          h1.hero__title Your senses.
+            br
+            | Set free.
+
+      section#recommended.recommended
+        .l-container
+          .l-grid
+            h2.section-title.recommended__title Recommended
+            each item in recommendedProducts
+              article.product-card.recommended__item
+                .product-card__media
+                  img.product-card__img(src=item.img, alt=item.alt, loading="lazy")
+                h3.product-card__title= item.title
+                p.product-card__desc= item.desc
+                p.product-card__price= item.price
+
+      section#categories.categories
+        .l-container
+          .l-grid
+            h2.section-title.categories__title Sound. Vision.
+              br
+              | It’s your pick.
+            each group in categories
+              .categories__group(class=group.layoutModifier)
+                h3.categories__group-title= group.title
+                .l-grid
+                  each card in group.items
+                    .category-card.categories__item
+                      .category-card__media
+                        img.category-card__img(src=card.img, alt=card.alt, loading="lazy")
+            .categories__cta
+              a.button.button--accent.button--full(href="#contacts") View all
+
+      section#story.story
+        .story__banner
+          img.story__banner-img(src="/images/story-banner.jpg", alt="Turntable and audio system from Bang & Olufsen Recreated Classics", loading="lazy")
+        .story__body
+          .l-container
+            .l-grid
+              h2.section-title.story__title Timeless, for 50
+                br
+                | years and
+                br
+                | counting
+              p.story__text Bang &amp; Olufsen is expanding its Recreated Classics Program with the launch of Beosystems – a limited edition music system that transcends time by bridging the gap between one of our iconic designs from 1972 and today’s cutting-edge digital technology.
+
+      section#contacts.contacts
+        .l-container
+          .l-grid
+            h2.section-title.contacts__title Contact us
+            form.contacts__form(action="#contacts", method="post")
+              .field.contacts__field
+                label.field__label(for="name") Name
+                input#name.field__control(type="text", name="name", placeholder="Name", autocomplete="name", required)
+              .field.contacts__field
+                label.field__label(for="email") Email
+                input#email.field__control(type="email", name="email", placeholder="Email", autocomplete="email", required)
+              .field.contacts__field
+                label.field__label(for="message") Message
+                textarea#message.field__control.field__control--textarea(name="message", placeholder="Message", required)
+              button.button.button--dark.button--full(type="submit") Send
+
+            address.contacts__info
+              div
+                span.contacts__label Phone
+                a.contacts__link(href="tel:+123455555555") +1 234 5555-55-55
+              div
+                span.contacts__label Email
+                a.contacts__link(href="mailto:hello@bang&olufsen.com") hello@bang&amp;olufsen.com
+              div
+                span.contacts__label Address
+                span.contacts__address 400 first ave.
+                  br
+                  | suite 700
+                  br
+                  | Minneapolis, MN 55401
+
+    footer.l-footer

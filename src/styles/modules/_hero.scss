@@ -1,0 +1,62 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+
+  @include mq('tablet') {
+    min-height: 640px;
+  }
+
+  @include mq('desktop') {
+    min-height: 700px;
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 50%;
+
+    @include mq('desktop') {
+      object-position: center center;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-bottom: 40px;
+
+    @include mq('tablet') {
+      padding-bottom: 64px;
+    }
+  }
+
+  &__title {
+    color: $color-bg-page;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+
+    @include mq('tablet') {
+      font-size: 48px;
+    }
+
+    @include mq('desktop') {
+      font-size: 64px;
+    }
+  }
+}

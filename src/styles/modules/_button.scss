@@ -1,0 +1,56 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: $radius-sm;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color $ease-default,
+    color $ease-default,
+    transform 0.1s ease;
+
+  @include focus-ring(3px);
+
+  &--accent {
+    background-color: $color-accent;
+    color: $color-bg-page;
+
+    &:hover {
+      background-color: $color-accent-hover;
+    }
+
+    &:active {
+      background-color: $color-accent-active;
+      transform: scale(0.99);
+    }
+  }
+
+  &--dark {
+    background-color: $color-dark;
+    color: $color-bg-page;
+
+    &:hover {
+      background-color: $color-dark-hover;
+    }
+
+    &:active {
+      background-color: $color-dark-active;
+      transform: scale(0.99);
+    }
+  }
+
+  &--full {
+    width: 100%;
+  }
+}

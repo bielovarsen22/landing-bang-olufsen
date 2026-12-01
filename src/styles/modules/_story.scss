@@ -1,0 +1,64 @@
+// src/styles/modules/_story.scss
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.story {
+  &__banner {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+
+    @include mq('tablet') {
+      height: 520px;
+    }
+
+    @include mq('desktop') {
+      height: 600px;
+    }
+  }
+
+  &__banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__body {
+    background-color: $color-bg-story;
+    padding-top: 96px;
+    padding-bottom: 96px;
+
+    @include mq('tablet') {
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+  }
+
+  &__title {
+    grid-column: span 2;
+    margin-bottom: 24px;
+
+    @include mq('tablet') {
+      grid-column: 1 / span 3;
+      margin-bottom: 0;
+    }
+
+    @include mq('desktop') {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  &__text {
+    grid-column: span 2;
+    color: $color-ink-secondary;
+
+    @include mq('tablet') {
+      grid-column: 4 / span 3;
+    }
+
+    @include mq('desktop') {
+      grid-column: 7 / span 6;
+    }
+  }
+}
