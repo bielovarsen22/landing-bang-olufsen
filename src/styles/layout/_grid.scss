@@ -1,42 +1,133 @@
+// src/styles/modules/_categories.scss
 @use 'sass:map';
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-.l-grid {
-  --cols: #{map.get($grid-cols, 'mobile')};
-  --gutter: #{map.get($grid-gutter, 'mobile')};
+$categories-padding-y: (
+  mobile: (top: 48px, bottom: 96px),
+  tablet: (top: 60px, bottom: 120px),
+  desktop: (top: 60px, bottom: 120px),
+);
 
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: var(--gutter);
-  row-gap: var(--gutter);
+$category-card-height: (
+  mobile: 180px,
+  tablet: 220px,
+  desktop: 320px,
+);
+
+.categories {
+  padding-top: map.get(map.get($categories-padding-y, 'mobile'), 'top');
+  padding-bottom: map.get(map.get($categories-padding-y, 'mobile'), 'bottom');
 
   @include mq('tablet') {
-    --cols: #{map.get($grid-cols, 'tablet')};
-    --gutter: #{map.get($grid-gutter, 'tablet')};
+    padding-top: map.get(map.get($categories-padding-y, 'tablet'), 'top');
+    padding-bottom: map.get(map.get($categories-padding-y, 'tablet'), 'bottom');
   }
 
   @include mq('desktop') {
-    --cols: #{map.get($grid-cols, 'desktop')};
-    --gutter: #{map.get($grid-gutter, 'desktop')};
+    padding-top: map.get(map.get($categories-padding-y, 'desktop'), 'top');
+    padding-bottom: map.get(map.get($categories-padding-y, 'desktop'), 'bottom');
   }
 
-  &--debug {
-    position: relative;
+  &__title {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
+  }
 
-    &::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: none;
-      background-image: repeating-linear-gradient(
-        to right,
-        rgb(255 0 0 / 12%) 0,
-        rgb(255 0 0 / 12%) calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols)),
-        transparent calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols)),
-        transparent calc(((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols)) + var(--gutter))
-      );
+  &__group {
+    grid-column: 1 / -1;
+    margin-bottom: 48px;
+
+    &:last-of-type {
+      margin-bottom: 40px;
+    }
+
+    > .l-grid {
+      align-items: stretch;
+    }
+  }
+
+  &__group-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 16px;
+
+    @include mq('desktop') {
+      font-size: 24px;
+    }
+  }
+
+  &__item {
+    grid-column: span 1;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+
+    @include mq('tablet') {
+      grid-column: span 3;
+    }
+
+    @include mq('desktop') {
+      grid-column: span 6;
+    }
+
+    .category-card,
+    .category-card__media {
+      width: 100%;
+      height: map.get($category-card-height, 'mobile');
+
+      @include mq('tablet') {
+        height: map.get($category-card-height, 'tablet');
+      }
+
+      @include mq('desktop') {
+        height: map.get($category-card-height, 'desktop');
+      }
+    }
+
+    .category-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+  }
+
+  &__group--asymmetric &__item:first-child {
+    @include mq('desktop') {
+      grid-column: 1 / span 8;
+    }
+  }
+
+  &__group--asymmetric &__item:last-child {
+    @include mq('desktop') {
+      grid-column: 9 / span 4;
+    }
+  }
+
+  &__group--asymmetric-reverse &__item:first-child {
+    @include mq('desktop') {
+      grid-column: 1 / span 4;
+    }
+  }
+
+  &__group--asymmetric-reverse &__item:last-child {
+    @include mq('desktop') {
+      grid-column: 5 / span 8;
+    }
+  }
+
+  &__cta {
+    grid-column: span 2;
+
+    @include mq('tablet') {
+      grid-column: 2 / span 4;
+    }
+
+    @include mq('desktop') {
+      grid-column: 5 / span 4;
     }
   }
 }
