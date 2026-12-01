@@ -42,7 +42,7 @@ $category-card-height: (
       margin-bottom: 40px;
     }
 
-    > .l-grid {
+    .l-grid {
       align-items: stretch;
     }
   }
@@ -61,8 +61,6 @@ $category-card-height: (
   &__item {
     grid-column: span 1;
     min-width: 0;
-    width: 100%;
-    display: flex;
 
     @include mq('tablet') {
       grid-column: span 3;
