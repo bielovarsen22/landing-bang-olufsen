@@ -61,23 +61,34 @@ html(lang="en")
   body
     input#menu-toggle.menu__checkbox(type="checkbox")
 
-    header.l-header
-      .l-container.l-header__inner
-        a.logo(href="#") BANG &amp; OLUFSEN
-        .l-header__actions
-          a.header-phone(href="tel:+123455555555", aria-label="Call +1 234 5555-55-55")
-            span.header-phone__icon(aria-hidden="true")
-              svg(width="24", height="24", viewBox="0 0 24 24", fill="none")
-                path(
-                  d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z",
-                  stroke="currentColor",
-                  stroke-width="1.8",
-                  stroke-linecap="round",
-                  stroke-linejoin="round"
-                )
-            span.header-phone__number +1 234 5555-55-55
-          label.burger-btn(for="menu-toggle", aria-label="Open menu")
-            span.burger-btn__lines(aria-hidden="true")
+    .hero-scene
+      header.l-header
+        .l-container.l-header__inner
+          a.logo(href="#") BANG &amp; OLUFSEN
+          .l-header__actions
+            a.header-phone(href="tel:+123455555555", aria-label="Call +1 234 5555-55-55")
+              span.header-phone__icon(aria-hidden="true")
+                svg(width="24", height="24", viewBox="0 0 24 24", fill="none")
+                  path(
+                    d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z",
+                    stroke="currentColor",
+                    stroke-width="1.8",
+                    stroke-linecap="round",
+                    stroke-linejoin="round"
+                  )
+              span.header-phone__number +1 234 5555-55-55
+            label.burger-btn(for="menu-toggle", aria-label="Open menu")
+              span.burger-btn__lines(aria-hidden="true")
+
+      section.hero
+        .hero__media
+          picture
+            source(media="(min-width: 1260px)", srcset="/images/hero-desktop.png")
+            img.hero__img(src="/images/hero-mobile.png", alt="Bang & Olufsen wireless speaker in interior", fetchpriority="high")
+        .l-container.hero__content
+          h1.hero__title Your senses.
+            br
+            | Set free.
 
     aside.menu(aria-label="Site navigation")
       .l-container.menu__inner
@@ -95,16 +106,6 @@ html(lang="en")
           a.menu__cta(href="#contacts") CALL TO ORDER
 
     main
-      section.hero
-        .hero__media
-          picture
-            source(media="(min-width: 1260px)", srcset="/images/hero-desktop.png")
-            img.hero__img(src="/images/hero-mobile.png", alt="Bang & Olufsen wireless speaker in interior", fetchpriority="high")
-        .l-container.hero__content
-          h1.hero__title Your senses.
-            br
-            | Set free.
-
       section#recommended.recommended
         .l-container
           .l-grid
