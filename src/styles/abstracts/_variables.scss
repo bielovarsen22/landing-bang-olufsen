@@ -10,35 +10,27 @@ $breakpoints: (
 // Colors
 $color-bg-page: #ffffff;
 $color-bg-story: #f9f6ef;
-$color-bg-surface: #f7f7f7;
-$color-bg-input: #f8f8f8;
-$color-ink-primary: #1b1a1b;
+$color-bg-card: #f7f7f7;
+$color-bg-field: #f8f8f8;
+$color-ink-primary: #1d1c1d;
 $color-ink-secondary: #5c5b5b;
 $color-ink-muted: #8e8d8a;
 $color-accent: #f37f16;
-$color-accent-hover: #df6f0a;
-$color-accent-pressed: #c66005;
-$color-btn-dark: #1b1a1b;
-$color-btn-dark-hover: #2f2e2f;
-$color-btn-dark-pressed: #0d0d0d;
+$color-accent-hover: #d96d0a;
+$color-accent-active: #bc5c04;
+$color-dark: #1d1c1d;
+$color-dark-hover: #333233;
+$color-dark-active: #0c0c0c;
 $color-border: #e5e5e5;
-$color-error: #c62828;
+$color-invalid: #c62828;
 
-// Typography
+// Fonts
 $font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-$font-size-base: 16px;
-$line-height-base: 1.4;
+// Grid (2 / 6 / 12)
+$grid-max-width: 1260px;
 
-$font-size-h1-mobile: 36px;
-$font-size-h1-tablet: 48px;
-$font-size-h1-desktop: 64px;
-
-$font-size-h2-mobile: 32px;
-$font-size-h2-desktop: 48px;
-
-// Grid tokens (mobile -> tablet -> desktop)
-$grid-columns: (
+$grid-cols: (
   'mobile': 2,
   'tablet': 6,
   'desktop': 12,
@@ -56,9 +48,6 @@ $grid-margin: (
   'desktop': 120px,
 );
 
-$grid-max-width: 1260px;
-
-// Radii & transitions
-$radius-card: 2px;
-$radius-control: 4px;
-$transition-fast: 0.2s ease;
+// Radii & motion
+$radius-sm: 4px;
+$ease-default: 0.2s ease;

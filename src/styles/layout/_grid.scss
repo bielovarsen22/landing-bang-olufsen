@@ -1,23 +1,24 @@
-// src/styles/layout/_grid.scss
+@use 'sass:map';
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
 .l-grid {
-  --grid-cols: #{map-get($grid-columns, 'mobile')};
-  --grid-gutter: #{map-get($grid-gutter, 'mobile')};
+  --cols: #{map.get($grid-cols, 'mobile')};
+  --gutter: #{map.get($grid-gutter, 'mobile')};
 
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
-  gap: var(--grid-gutter);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--gutter);
 
   @include mq('tablet') {
-    --grid-cols: #{map-get($grid-columns, 'tablet')};
-    --grid-gutter: #{map-get($grid-gutter, 'tablet')};
+    --cols: #{map.get($grid-cols, 'tablet')};
+    --gutter: #{map.get($grid-gutter, 'tablet')};
   }
 
   @include mq('desktop') {
-    --grid-cols: #{map-get($grid-columns, 'desktop')};
-    --grid-gutter: #{map-get($grid-gutter, 'desktop')};
+    --cols: #{map.get($grid-cols, 'desktop')};
+    --gutter: #{map.get($grid-gutter, 'desktop')};
   }
 
   &--debug {
@@ -27,14 +28,14 @@
       content: '';
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: 9999;
+      pointer-events: none;
       background-image: repeating-linear-gradient(
         to right,
         rgb(255 0 0 / 12%) 0,
-        rgb(255 0 0 / 12%) calc((100% - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols)),
-        transparent calc((100% - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols)),
-        transparent calc(((100% - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols)) + var(--grid-gutter))
+        rgb(255 0 0 / 12%) calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols)),
+        transparent calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols)),
+        transparent calc(((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols)) + var(--gutter))
       );
     }
   }
