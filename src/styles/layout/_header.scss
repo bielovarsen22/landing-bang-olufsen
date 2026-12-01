@@ -1,5 +1,18 @@
+@use 'sass:map';
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
+
+$header-padding: (
+  mobile: 24px,
+  tablet: 32px,
+  desktop: 32px,
+);
+
+$header-actions-gap: (
+  mobile: 24px,
+  tablet: 32px,
+  desktop: 32px,
+);
 
 .l-header {
   position: absolute;
@@ -7,13 +20,15 @@
   left: 0;
   z-index: 20;
   width: 100%;
-  background: transparent;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  background-color: transparent;
+  padding-block: map.get($header-padding, 'mobile');
 
   @include mq('tablet') {
-    padding-top: 32px;
-    padding-bottom: 32px;
+    padding-block: map.get($header-padding, 'tablet');
+  }
+
+  @include mq('desktop') {
+    padding-block: map.get($header-padding, 'desktop');
   }
 
   &__inner {
@@ -26,10 +41,14 @@
   &__actions {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: map.get($header-actions-gap, 'mobile');
 
     @include mq('tablet') {
-      gap: 32px;
+      gap: map.get($header-actions-gap, 'tablet');
+    }
+
+    @include mq('desktop') {
+      gap: map.get($header-actions-gap, 'desktop');
     }
   }
 }
