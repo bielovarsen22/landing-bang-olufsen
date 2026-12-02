@@ -1,191 +1,133 @@
-# Vite Pug Template
+# Лабораторна робота №10 — Bose
 
-Шаблон для швидкого старту проєктів з використанням **Vite**, **Pug**, та **SCSS**.  
-Структура оптимізована для компонентного підходу: Pug-компоненти, SCSS-модулі та гнучка система підключення стилів.
+Варіант: **3**, BEM + каскадні шари `@layer`.
 
----
+- [Демо — GitHub Pages](https://tmnter.github.io/landing-bose-final/)
+- [Макет Figma — v2 Bose](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6703-88)
+- [Вимоги лабораторної](https://github.com/Computer-Science-Department-ChNU/web-technologies/blob/main/html-css/labs/lab-10/lab-10.adoc)
 
-## 🔧 Вимоги до середовища
-Для запуску проєкту необхідно мати встановлений Node.js (версія 20 або новіша) та npm.
+## Запуск
 
-### 1. Перевірка наявності Node.js і npm
-```bash
-node -v
-npm -v
-```
-Якщо у консолі з’явилися версії (наприклад v20.10.0), усе гаразд ✅
+Потрібен Node.js 24.15+ LTS.
 
-### 2. Встановлення Node.js
-Якщо Node.js не встановлено — завантажте останню LTS-версію з офіційного сайту:
-👉 https://nodejs.org
-
-Після встановлення перевірте знову:
-```bash
-node -v
-npm -v
-```
-
-## 🚀 Запуск проєкту
-
-### 1. Встановлення залежностей
-```bash
+```sh
 npm install
-```
-
-### 2. Режим розробки
-```bash
 npm run dev
-```
-Проєкт запуститься локально (зазвичай на [http://localhost:5173](http://localhost:5173))  
-Файли автоматично оновлюються при зміні коду.
-
-### 3. Збірка для продакшну
-```bash
 npm run build
-```
-Готові файли з’являться в директорії `dist/`.
-
-### 4. Перегляд зібраної версії
-```bash
 npm run preview
+npm run lint
+npm run format
+npm run images
 ```
 
----
+Збірка взята з лабораторної №9: Vite, Pug, Sass, PostCSS/Autoprefixer, Browserslist, Prettier, Stylelint, Husky та lint-staged. Власного JavaScript у сторінці немає. Скрипти в `scripts/` працюють лише під час підготовки ресурсів. Публікація виконується через `.github/workflows/pages.yml`.
 
-## 🧩 Структура проєкту
+## Завдання 1. Ресурси та дизайн-токени
 
-```
-src/
- ├─ assets/              # зображення, шрифти, інші ресурси
- ├─ components/          # Pug-компоненти (header, footer, content, ...)
- ├─ data/                # файли з даними
- ├─ includes/            # head, meta, fonts (частини шаблону)
- ├─ layouts/             # основні макети сторінок
- ├─ pages/               # сторінки сайту
- ├─ styles/              # SCSS-структура
- │   ├─ base/            # базові стилі: reset, типографія
- │   ├─ components/      # стилі компонентів
- │   ├─ layout/          # сітка, секції
- │   ├─ utils/           # змінні, міксіни
- │   └─ main.scss        # головний файл стилів
- └─ vite.config.js       # налаштування Vite + Vituum
-```
+Фотографії, логотип, іконки й кадри для різних ширин експортовані з Figma. Фотографії підготовлено з експортів 2x; Sharp створює AVIF, WebP і JPEG, декілька розмірів та окремі кадри для мобільної й планшетної версій. SVG оптимізовано SVGO. Логотип містить оригінальне зображення, вбудоване у SVG самим макетом.
 
----
+Шрифт — локальний **Inter 3.19**: Regular 400, Bold 700, ExtraBold Italic 800. WOFF2 містять потрібні символи; використано `font-display: swap` та preload. Ліцензія — `public/fonts/LICENSE.txt`.
 
-## 📝 Робота з Pug
+Токени зберігаються у `src/styles/abstracts/_tokens.scss`; кольори також доступні як CSS custom properties у шарі `base`.
 
-### 📄 Мінімальний приклад сторінки (`src/pages/index.pug`)
+| Параметр                         | Значення                                                 |
+| -------------------------------- | -------------------------------------------------------- |
+| Основний текст                   | `#292929`                                                |
+| Фон                              | `#ffffff`                                                |
+| Меню                             | `#e8eff9`                                                |
+| Поля форми                       | `#f8f8fa`                                                |
+| Заголовки 320 / 744 / 1260       | 32 / 40 / 48 px, line-height 100%, tracking −1.5 px      |
+| Hero                             | Inter 800 Italic                                         |
+| Основний текст                   | 16 px; картки — 22 px line-height, абзац переваг — 27 px |
+| Відступи секцій                  | 96 px на мобільному, 120 px на планшеті й десктопі       |
+| Кнопка / поле / textarea         | висота 56 / 48 / 148 px                                  |
+| Радіуси кнопки / поля / textarea | 40 / 40 / 16 px                                          |
+| Брейкпоінти                      | 744 / 1260 px                                            |
 
-```pug
-doctype html
-html(lang="en")
-  include ../includes/head.pug
+Декомпозиція: `page`, `header`, `hero`, `menu`, `nav`, `recommended`, `product-card`, `categories`, `category`, `benefits`, `contacts`, `contact-form`, `field`, `button`, `section-title`, `footer`.
 
-  body
-    include ../components/header.pug
+## Завдання 2. Архітектура стилів
 
-    main.page
-      section.intro
-        h1 Hello, Vite + Pug + SCSS!
-        p Це приклад простої сторінки з компонентами.
-
-    include ../components/footer.pug
+```text
+src/styles/
+  abstracts/   токени й mq()
+  reset/       @layer reset
+  base/        @layer base: шрифти, HTML-елементи, custom properties
+  layout/      @layer layout: container, grid
+  components/  @layer components: окремий partial для кожного BEM-блоку
+  utilities/   @layer utilities: приховані підписи й skip-link
+  main.scss
 ```
 
----
+Порядок оголошено один раз: `reset, base, layout, components, utilities`. `sass:meta.load-css()` підключає partial-и після цього оголошення, оскільки Sass вимагає розташовувати `@use` до правил CSS. Усі правила знаходяться всередині шарів.
 
-### 🧱 Приклад компонентів
+BEM: `block`, `block__element`, `block--modifier`. Відступи між блоками задає батьківський блок через мікси, наприклад `product-card recommended__item`. Немає ID-селекторів, `!important` і вкладеності понад три рівні.
 
-#### `src/components/header.pug`
-```pug
-header.site-header
-  h2 Логотип або назва сайту
-```
+Приклад пріоритету шарів: `.contact-form .field__label` задає автоматичні розміри у `components`, а менш специфічний `.visually-hidden` у `utilities` перевизначає їх до 1 × 1 px. Підпис залишається доступним скринридеру.
 
-#### `src/components/footer.pug`
-```pug
-footer.site-footer
-  p © 2025 Мій шаблон на Vite + Pug
-```
+## Завдання 3. Модульна сітка
 
-#### `src/includes/head.pug`
-```pug
-head
-  meta(charset="utf-8")
-  meta(name="viewport", content="width=device-width, initial-scale=1")
-  title Vite Pug Template
-  link(rel="stylesheet", href="/src/styles/main.scss")
-```
+| Ширина | Колонки | Gutter | Поля   | Контент |
+| ------ | ------- | ------ | ------ | ------- |
+| 320    | 2       | 20 px  | 20 px  | 280 px  |
+| 744    | 6       | 24 px  | 72 px  | 600 px  |
+| 1260   | 12      | 24 px  | 120 px | 1020 px |
 
----
+`container` обмежує ширину й центрує контент; `grid` створює колонки через `repeat(..., minmax(0, 1fr))`. Картки товарів займають 4 колонки по центру на планшеті та 4 з 12 на десктопі. Галерея чергує 8 + 4 / 4 + 8, на телефоні — 1 + 1. Hero та банер займають всю ширину. Медіазапити стилів підключені через `mq()` у підході mobile first.
 
-## 🎨 Робота з SCSS
+## Завдання 4. Сторінка та доступність
 
-### 📂 Структура стилів
-Головний файл — `src/styles/main.scss`
+Меню працює через `:target`, без JavaScript. Посилання доступні з клавіатури, мають видимий фокус. Під час відкриття меню фон приховано від фокусу та скринридера. Перехід до секції закриває меню.
 
-```scss
-@use 'utils/index' as *;
-@use 'base/index' as *;
-@use 'layout/index' as *;
-@use 'components/index' as *;
-```
+Реалізовані стани телефону, бургера, кнопок і полів. Форма має пов’язані `label`, `required`, `type`, `name`, `autocomplete` та HTML-валідацію. Телефон і пошта — активні `tel:` / `mailto:`. SVG використовують `currentColor`. Hero має високий пріоритет завантаження; зображення нижче першого екрана завантажуються ліниво. Для фото задані `width`, `height`, `sizes` і `srcset`.
 
----
+## Завдання 5. Накладання макета
 
-### 📄 Мінімальний приклад `src/styles/utils/_variables.scss`
-```scss
-$color-bg: #f5f5f5;
-$color-text: #222;
-$font-main: 'Inter', sans-serif;
-```
+Нижче — накладання еталона Figma з прозорістю 50% на фактичний знімок браузера. Еталон показує Send у стані hover й курсор, тому ці ділянки відрізняються від стану default на сторінці. Курсор у верстку не додано.
 
----
+### 320 px
 
-### 📄 Мінімальний приклад `src/styles/main.scss`
-```scss
-@use 'utils/variables' as *;
+![Накладання 320 px](docs/screenshots/overlay-320.jpg)
 
-body {
-  font-family: $font-main;
-  background-color: $color-bg;
-  color: $color-text;
-  margin: 0;
-  padding: 0;
-}
+### 744 px
 
-.site-header,
-.site-footer {
-  text-align: center;
-  padding: 1.5rem;
-  background: #ddd;
-}
+![Накладання 744 px](docs/screenshots/overlay-744.jpg)
 
-.intro {
-  text-align: center;
-  padding: 3rem 1rem;
-}
-```
+### 1260 px
 
----
+![Накладання 1260 px](docs/screenshots/overlay-1260.jpg)
 
-## 🧠 Корисні поради
+## Завдання 6. Перевірки якості
 
-- Усі компоненти підключай через `include`.
-- SCSS імпортуй лише у `main.scss`, а не у Pug-файлах.
-- Додавай зображення до `src/assets/` і використовуй їх у коді як:
-  ```pug
-  img(src="/src/assets/logo.png" alt="Logo")
-  ```
+- `npm run lint` — без помилок Stylelint і Prettier.
+- `npm run build` — успішно; CSS мініфіковано, власних скриптів у HTML немає.
+- Husky перевірено навмисною помилкою: коміт з ID-селектором та `!important` заблокований. [Показ](docs/checks/pre-commit.txt).
+- [Browserslist](docs/checks/browserslist.txt) містить сучасні браузери з підтримкою каскадних шарів.
+- W3C: опублікована сторінка — **0 помилок і 0 попереджень**.
 
----
+![W3C Validator](docs/screenshots/w3c-validator.jpg)
 
-## 📦 Використані пакети
+### PageSpeed Insights
 
-| Пакет | Опис |
-|-------|------|
-| [Vite](https://vitejs.dev/) | Швидкий білдер проєктів |
-| [Vituum](https://vituum.dev/) | Плагін для шаблонізаторів |
-| [@vituum/vite-plugin-pug](https://www.npmjs.com/package/@vituum/vite-plugin-pug) | Підтримка Pug |
-| [Sass](https://sass-lang.com/) | Препроцесор стилів |
+| Режим   | Performance | Accessibility | Best Practices | SEO |
+| ------- | ----------- | ------------- | -------------- | --- |
+| Mobile  | 100         | 96            | 100            | 100 |
+| Desktop | 100         | 96            | 100            | 100 |
+
+96 за доступність пов’язано з контрастом світлих підписів контактів у макеті. Усі чотири показники перебувають у зеленій зоні.
+
+![PageSpeed Mobile1](docs/screenshots/photoM1.jpg)
+![PageSpeed Mobile2](docs/screenshots/photoM2.jpg)
+![PageSpeed Mobile3](docs/screenshots/photoM3.jpg)
+![PageSpeed Mobile4](docs/screenshots/photoM4.jpg)
+![PageSpeed Mobile5](docs/screenshots/photoM5.jpg)
+
+![PageSpeed Desktop1](docs/screenshots/photoD1.jpg)
+![PageSpeed Desktop2](docs/screenshots/photoD2.jpg)
+![PageSpeed Desktop3](docs/screenshots/photoD3.jpg)
+![PageSpeed Desktop4](docs/screenshots/photoD4.jpg)
+![PageSpeed Desktop5](docs/screenshots/photoD5.jpg)
+
+## Завдання 7. Публікація
+
+[Сайт](https://tmnter.github.io/landing-bose-final/) публікується GitHub Actions із гілки `main`. Збірка використовує production base `/landing-bose/`; локальний сервер працює від `/`.
