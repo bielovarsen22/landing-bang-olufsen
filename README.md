@@ -87,7 +87,7 @@ BEM: `block`, `block__element`, `block--modifier`. Відступи між бл�
 
 ### 320 px
 
-![Накладання 320 px](docs/screenshots/overlay-320.jpg)
+![Накладання 320 px](docs/screenshots/overlay-320.jpeg)
 
 ### 744 px
 
@@ -116,7 +116,7 @@ BEM: `block`, `block__element`, `block--modifier`. Відступи між бл�
 
 96 за доступність пов’язано з контрастом світлих підписів контактів у макеті. Усі чотири показники перебувають у зеленій зоні.
 
-![PageSpeed Mobile1](docs/screenshots/photoM1.jpg)
+![PageSpeed Mobile1](docs/screenshots/photoM1.jpeg)
 ![PageSpeed Mobile2](docs/screenshots/photoM2.jpg)
 ![PageSpeed Mobile3](docs/screenshots/photoM3.jpg)
 ![PageSpeed Mobile4](docs/screenshots/photoM4.jpg)
