@@ -50,13 +50,13 @@ npm run images
 
 ```text
 src/styles/
-  abstracts/   токени й mq()
-  reset/       @layer reset
-  base/        @layer base: шрифти, HTML-елементи, custom properties
-  layout/      @layer layout: container, grid
-  components/  @layer components: окремий partial для кожного BEM-блоку
-  utilities/   @layer utilities: приховані підписи й skip-link
-  main.scss
+├── abstracts/      # змінні, функції, міксини - не генерують CSS
+├── base/           # reset/normalize, html, body, типографіка, @font-face (лише селектори елементів)
+├── layout/         # l-container, l-grid, l-header, l-footer - великі області сторінки
+├── modules/        # BEM-блоки: product-card, category, button, field, contacts ...
+├── state/          # is-open, is-active, is-hidden ... (стани)
+├── theme/          # (за потреби) кольорові теми, custom properties
+└── main.scss
 ```
 
 Порядок оголошено один раз: `reset, base, layout, components, utilities`. `sass:meta.load-css()` підключає partial-и після цього оголошення, оскільки Sass вимагає розташовувати `@use` до правил CSS. Усі правила знаходяться всередині шарів.
@@ -117,16 +117,10 @@ BEM: `block`, `block__element`, `block--modifier`. Відступи між бл�
 96 за доступність пов’язано з контрастом світлих підписів контактів у макеті. Усі чотири показники перебувають у зеленій зоні.
 
 ![PageSpeed Mobile1](docs/screenshots/photoM1.jpeg)
-![PageSpeed Mobile2](docs/screenshots/photoM2.jpg)
+![PageSpeed Mobile2](docs/screenshots/photoM2.jpeg)
 ![PageSpeed Mobile3](docs/screenshots/photoM3.jpg)
 ![PageSpeed Mobile4](docs/screenshots/photoM4.jpg)
 ![PageSpeed Mobile5](docs/screenshots/photoM5.jpg)
-
-![PageSpeed Desktop1](docs/screenshots/photoD1.jpg)
-![PageSpeed Desktop2](docs/screenshots/photoD2.jpg)
-![PageSpeed Desktop3](docs/screenshots/photoD3.jpg)
-![PageSpeed Desktop4](docs/screenshots/photoD4.jpg)
-![PageSpeed Desktop5](docs/screenshots/photoD5.jpg)
 
 ## Завдання 7. Публікація
 
