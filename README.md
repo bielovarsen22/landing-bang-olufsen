@@ -124,4 +124,4 @@ BEM: `block`, `block__element`, `block--modifier`. Відступи між бл�
 
 ## Завдання 7. Публікація
 
-[Сайт](https://tmnter.github.io/landing-bose-final/) публікується GitHub Actions із гілки `main`. Збірка використовує production base `/landing-bose/`; локальний сервер працює від `/`.
+[Сайт](https://bielovarsen22.github.io/landing-bang-olufsen/) публікується GitHub Actions із гілки `main`. Збірка використовує production base `/landing-bose/`; локальний сервер працює від `/`.
